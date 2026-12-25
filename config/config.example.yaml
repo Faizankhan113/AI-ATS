@@ -1,0 +1,80 @@
+# WARNING: The values below are examples for offline system testing only.
+# Do not use this configuration or its parameters for actual trading on mainnet.
+mode: offline
+primary_symbol: ETHUSDT
+timeframe: 1h
+control_path: control.json
+trigger:
+  mode: scheduler
+  buffer_minutes: 1.25
+  file_watch_poll_seconds: 5
+csv_columns:
+  timestamp: timestamp
+  open: open
+  high: high
+  low: low
+  close: close
+  volume: volume
+  supertrend: supertrend_value
+  trend_direction: trend_direction
+markets:
+  ETHUSDT:
+    csv_path: candles/eth_working.csv
+    csv_lookback_rows: 12
+    ledger_path: ledgers/ledger.sqlite
+    logging:
+      output_path: logs/eth
+    candles:
+      path: candles/eth_raw.csv
+      history_candles: 600
+      data_source: synthetic
+    engines:
+      supertrend:
+        enabled: true
+        params: {}
+        rules:
+          initial_size_usdt: 11
+          dca_addition_usdt: 7
+          dca_levels_pct: [3.0]
+          tp_schedule_pct: [4.0, 1.5]
+          sl_pct: 8.0
+          entry_order_type: LIMIT
+          entry_offset_pct: 0.0
+          tp_order_type: limit
+          tp_sl_basis: fill
+          allow_stacking: false
+          cooldown_hours: 2.0
+          cooldown_chain: true
+          directions: [LONG, SHORT]
+  BTCUSDT:
+    csv_path: candles/btc_working.csv
+    csv_lookback_rows: 12
+    ledger_path: ledgers/ledger_BTCUSDT.sqlite
+    logging:
+      output_path: logs/btc
+    candles:
+      path: candles/btc_raw.csv
+      history_candles: 6000
+      data_source: synthetic
+    engines:
+      ml:
+        enabled: true
+        params:
+          model_dir: models/demo_btc
+          long_threshold: 0.70
+          short_threshold: 0.30
+          monthly_pause: true
+        rules:
+          initial_size_usdt: 13
+          dca_addition_usdt: 0
+          dca_levels_pct: []
+          tp_schedule_pct: [3.5]
+          sl_pct: 5.5
+          entry_order_type: LIMIT
+          entry_offset_pct: 0.0
+          tp_order_type: limit
+          tp_sl_basis: fill
+          allow_stacking: false
+          cooldown_hours: 1.0
+          cooldown_chain: false
+          directions: [LONG, SHORT]

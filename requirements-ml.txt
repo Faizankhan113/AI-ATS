@@ -1,0 +1,4 @@
+-r requirements.txt
+catboost==1.2.10
+pandas-ta==0.4.71b0
+scikit-learn==1.9.1
